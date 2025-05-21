@@ -1,0 +1,74 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: rgb(53, 57, 57);
+    
+}
+header {
+    height: auto;
+    width: auto;
+    display: flex;
+    align-content: center;
+    justify-content: center;
+}
+.container {
+    border: 10px orangered solid;
+    border-radius: 10px;
+    height: 600px;
+    width: 1000px;
+    display: flex;
+    align-self: center;
+    justify-content: space-around;
+}
+.container1 {
+    justify-content: space-between;
+    flex-direction: column;
+    height: 100px;
+    width: auto;
+    display: flex;
+    align-self: center;
+    
+}
+.linha {
+    background-color: orangered;
+    height: 9px;
+    width: 100px;
+}
+.container2 {
+    justify-content: space-between;
+    flex-direction: column;
+    height: 100px;
+    width: auto;
+    display: flex;
+    align-self: center;
+}
+.container3 {
+    justify-content: space-between;
+    flex-direction: column;
+    height: 100px;
+    width: auto;
+    display: flex;
+    align-self: center;
+}
+.container4 {
+    justify-content: space-between;
+    flex-direction: column;
+    height: 100px;
+    width: auto;
+    display: flex;
+    align-self: center;
+}
+#container1 {
+    background-color: rgb(255, 255, 255);
+    height: auto;
+}
+button {
+    height: 10px;
+    width: 30px;
+}
+.container1:checked {
+    background-color: blue;
+}
