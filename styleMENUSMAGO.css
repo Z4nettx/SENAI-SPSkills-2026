@@ -1,74 +1,71 @@
-* {
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
     padding: 0;
     margin: 0;
     box-sizing: border-box;
 }
+
+
+:root {
+    --orange: orangered;
+    --fonte: bold 100px 'Montserrat', 'Sans-Serif';
+}
 body {
-    background-color: rgb(53, 57, 57);
-    
-}
-header {
-    height: auto;
-    width: auto;
+    background-color: black;
     display: flex;
-    align-content: center;
-    justify-content: center;
 }
-.container {
-    border: 10px orangered solid;
-    border-radius: 10px;
+.container_menu {
     height: 600px;
     width: 1000px;
+    border: 20px solid orangered;
+    border-radius: 20px;
+    align-content: center;
     display: flex;
-    align-self: center;
     justify-content: space-around;
+    text-align: center;
+    
+
 }
-.container1 {
+.container {
+    width: 100px;
+    height: 80px;
+    align-self: center;
     justify-content: space-between;
     flex-direction: column;
-    height: 100px;
-    width: auto;
     display: flex;
-    align-self: center;
+    text-align: center;
     
 }
 .linha {
-    background-color: orangered;
-    height: 9px;
-    width: 100px;
-}
-.container2 {
-    justify-content: space-between;
-    flex-direction: column;
-    height: 100px;
-    width: auto;
-    display: flex;
-    align-self: center;
-}
-.container3 {
-    justify-content: space-between;
-    flex-direction: column;
-    height: 100px;
-    width: auto;
-    display: flex;
-    align-self: center;
-}
-.container4 {
-    justify-content: space-between;
-    flex-direction: column;
-    height: 100px;
-    width: auto;
-    display: flex;
-    align-self: center;
-}
-#container1 {
-    background-color: rgb(255, 255, 255);
-    height: auto;
-}
-button {
     height: 10px;
-    width: 30px;
+    background-color: orangered;
+    display: flex;
+    transition: opacity 0.5s ease-in-out;
+    
 }
-.container1:checked {
-    background-color: blue;
+input {
+    cursor: pointer;
+    display: none;
+    transition: opacity 0.5s ease-in-out;
+}
+input:checked + .container div {
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    z-index: 0;
+   
+}
+h1 {
+    color: orangered;
+    display: none;
+    font: var(--fonte);
+    transition: opacity 0.5s ease-in-out;
+}
+input:checked + .container h1 {
+    cursor: pointer;
+    opacity: 100%;
+    display: initial;
+    transition: opacity 0.5s ease-in-out;
+    
 }
