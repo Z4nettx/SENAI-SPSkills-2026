@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    /* overflow: hidden; */
+}
+
+:root {
+    --bgcolor: #13141A;
+    --font: bold 20px 'Montserrat';
+    --games: #FDA543;
+    --rankings: #17C69B;
+    --profile: #FB3640;
+    --versions: #FA2F75;
+
+
+}
+
+body {
+    background-color: var(--bgcolor);
+}
+
+header {
+    /* justify-content: space-evenly; */
+    align-self: flex-end;
+    display: flex;
+    width: 100%;
+    height: 60%;
+    background-color: var(--bgcolor);
+    /* position: fixed; */
+    padding: 20px;
+
+}
+
+.container-menu {
+    justify-content: space-between;
+    flex-direction: column;
+    width: 100px;
+    height: 38px;
+    display: flex;
+    align-self: center;
+    /* alinha no centro (xy) da div pai (header) */
+    /* centro y da div */
+    /* padding: 10px; */
+    cursor: pointer;
+    position: relative;
+    left: 70%;
+}
+
+.linha1,
+.linha2,
+.linha3 {
+    background-color: white;
+    height: 2.5px;
+    width: 70px;
+    display: flex;
+    transition: ease-in 0.3s;
+}
+
+.logo {
+    height: 121px;
+    width: 441px;
+    transform: scale(0.7);
+    /* position: relative;
+    right: 320px; */
+
+}
+
+input:checked+label .linha1 {
+    transition: ease-in 0.3s;
+    transform: translateY(15px) rotate(132deg);
+}
+
+input:checked+label .linha2 {
+    opacity: 0;
+    transition: ease-in-out 0.3s;
+}
+
+input:checked+label .linha3 {
+    transform: translateY(-20px) rotate(50deg);
+    transition: ease-in 0.3s;
+}
+
+.divmenu {
+    border: 3px solid white;
+}
+
+/* nav {
+    height: 800px;
+    width: 500px;
+    margin-left: 110%;
+    color: white;
+    background-color: red;
+    font: var(--font);
+    text-align: center;
+    transition: ease-in-out 0.5s;
+}
+ul {
+    text-align: center;
+}
+#menu-toggle:checked nav {
+    margin-left: 40%;
+    transition: ease-in-out 0.5s;
+} */
+.features {
+    font: var(--font);
+    color: white;
+    /* padding: 20px; */
+    height: 200px;
+    width: 100vw;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    /* flex-wrap: wrap; */
+    /* quebrar linha ou coisa do genero */
+    justify-content: space-evenly;
+    /* deixa o espaço na vertical e nao horizontal */
+    left: 90px;
+
+}
+
+.features h1 {
+    right: 3px;
+    display: flex;
+    position: relative;
+    align-self: flex-start;
+}
+
+.divfeatures {
+    background: linear-gradient(to left, var(--bgcolor), white);
+    height: 6px;
+    width: 1950px;
+    display: flex;
+
+}
+
+.title-sections {
+    width: 1200px;
+    height: 60px;
+    display: flex;
+    position: relative;
+    left: 90px;
+    flex-direction: row;
+    justify-content: space-between;
+    font: var(--font);
+    text-align: center;
+}
+
+.title-games {
+    background-color: var(--games);
+    width: 20%;
+    height: 100%;
+    align-content: center;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    cursor: pointer;
+    border-bottom: transparent;
+}
+
+.sections-content {
+    width: 1200px;
+    height: 500px;
+    display: flex;
+    position: relative;
+    left: 90px;
+    font: var(--font);
+    font-weight: 400;
+}
+
+.games {
+    width: 1200px;
+    height: 500px;
+    font: var(--font);
+    background-color: var(--games);
+    border-bottom-left-radius: 10px;
+    font-weight: 400;
+    display: flex;
+    flex-flow: row wrap;
+    word-break: break-all;
+}
+.games p {
+    padding: 4%;
+    align-content: center;
+    width: 100%;
+    height: 100%;
+}
+.games span {
+    font-weight: 600;
+    position: relative;
+    top: 50px;
+    left: 65px;
+}
+.gamesimg {
+    height: 100%;
+    width: 50%;
+    position: relative;
+    left: 100%;
+    bottom: 523px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.title-rankings {
+    border: solid var(--rankings);
+    width: 23%;
+    height: 100%;
+    align-content: center;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    cursor: pointer;
+    border-bottom: transparent;
+}
+
+.title-profile {
+    border: solid var(--profile);
+    width: 23%;
+    height: 100%;
+    align-content: center;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    cursor: pointer;
+    border-bottom: transparent;
+}
+
+.title-versions {
+    border: solid var(--versions);
+    width: 23%;
+    height: 100%;
+    align-content: center;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    cursor: pointer;
+    border-bottom: transparent;
+}
+#toggle-rankings:checked ~ .games {
+    opacity: 0;
+    cursor: pointer;
+}
