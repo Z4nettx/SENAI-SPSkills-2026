@@ -165,8 +165,9 @@ nav li {
 }
 
 .retangulinho {
+    font: var(--font);
     width: 8vw;
-    height: 4vw;
+    height: 2vw;
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
     display: flex;
@@ -174,33 +175,41 @@ nav li {
     align-items: center;
     font-size: small;
     position: absolute;
-    border-bottom: transparent;
-    top: 0.3vh;
+}
+
+#t1 h1,#t2 h1,#t3 h1,#t4 h1 {
+    font-weight: 600;
 }
 
 #t1 {
     background-color: var(--bgcolor);
     border: 3px solid var(--games);
+    border-bottom: transparent;
 }
 
 #t1 h1 {
     color: var(--games);
     cursor: pointer;
+    
 }
 
-#gamescheck:checked ~ #games-content {
+#gamescheck:checked~#games-content {
     opacity: 100;
 }
-#gamescheck:checked + #t1 {
+
+#gamescheck:checked+#t1 {
     background-color: var(--games);
 }
-#gamescheck:checked + #t1 h1 {
+
+#gamescheck:checked+#t1 h1 {
     color: var(--bgcolor);
     cursor: pointer;
 }
+
 #t2 {
     background-color: var(--bgcolor);
     border: 3px solid var(--rankings);
+    border-bottom: transparent;
     left: 10vw;
 }
 
@@ -208,57 +217,72 @@ nav li {
     color: var(--rankings);
     cursor: pointer;
 }
-#rankingscheck:checked ~ #rankings-content {
+
+#rankingscheck:checked~#rankings-content {
     opacity: 100;
 }
-#rankingscheck:checked + #t2 {
+
+#rankingscheck:checked+#t2 {
     background-color: var(--rankings);
 }
-#rankingscheck:checked + #t2 h1 {
+
+#rankingscheck:checked+#t2 h1 {
     color: var(--bgcolor);
     cursor: pointer;
 }
+
 #t3 {
     background-color: var(--bgcolor);
     border: 3px solid var(--profile);
     left: 20vw;
+    border-bottom: transparent;
 }
 
 #t3 h1 {
     color: var(--profile);
     cursor: pointer;
 }
-#profilecheck:checked ~ #profile-content {
+
+#profilecheck:checked~#profile-content {
     opacity: 100;
 }
-#profilecheck:checked + #t3 {
+
+#profilecheck:checked+#t3 {
     background-color: var(--profile);
 }
-#profilecheck:checked + #t3 h1 {
+
+#profilecheck:checked+#t3 h1 {
     color: var(--bgcolor);
     cursor: pointer;
 }
+
 #t4 {
     background-color: var(--bgcolor);
     border: 3px solid var(--versions);
     left: 30vw;
     position: relative;
+    border-bottom: transparent;
 }
+
 
 #t4 h1 {
     color: var(--versions);
     cursor: pointer;
 }
-#versionscheck:checked ~ #versions-content {
+
+#versionscheck:checked~#versions-content {
     opacity: 100;
 }
-#versionscheck:checked + #t4 {
+
+#versionscheck:checked+#t4 {
     background-color: var(--versions);
 }
-#versionscheck:checked + #t4 h1 {
+
+#versionscheck:checked+#t4 h1 {
     color: var(--bgcolor);
     cursor: pointer;
 }
+
 .abacontent {
     display: flex;
     height: 50vh;
@@ -268,8 +292,10 @@ nav li {
     opacity: 0;
     position: absolute;
     top: 100%;
-    z-index: 1;
+    z-index: -1;
+    
 }
+
 .abatext {
     display: flex;
     flex-direction: column;
@@ -278,25 +304,43 @@ nav li {
     padding-right: 2%;
     padding-bottom: 5%;
 }
-.abatext h2, p {
+
+.abatext h2,
+p {
     color: var(--bgcolor);
 }
+.abatext h2 {
+    font: var(--font);
+    font-weight: 600;
+}
+.abatext p {
+    font: var(--font);
+    font-weight: 400;
+    text-align: justify;
+}
+
 #games-content {
     background-color: var(--games);
 }
+
 #rankings-content {
     background-color: var(--rankings);
 }
+
 #profile-content {
     background-color: var(--profile);
 }
+
 #versions-content {
     background-color: var(--versions);
 }
+
 .abacontent img {
     height: 100%;
     width: 35%;
     border-bottom-right-radius: 25px;
     border-top-right-radius: 25px;
     right: -2px;
+    position: relative;
+    z-index: -100;
 }
