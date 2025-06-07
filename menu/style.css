@@ -177,7 +177,10 @@ nav li {
     position: absolute;
 }
 
-#t1 h1,#t2 h1,#t3 h1,#t4 h1 {
+#t1 h1,
+#t2 h1,
+#t3 h1,
+#t4 h1 {
     font-weight: 600;
 }
 
@@ -190,7 +193,7 @@ nav li {
 #t1 h1 {
     color: var(--games);
     cursor: pointer;
-    
+
 }
 
 #gamescheck:checked~#games-content {
@@ -267,6 +270,7 @@ nav li {
 
 #t4 h1 {
     color: var(--versions);
+    /* cor do texto antes de ser clicado, começa com essa cor  */
     cursor: pointer;
 }
 
@@ -276,10 +280,12 @@ nav li {
 
 #versionscheck:checked+#t4 {
     background-color: var(--versions);
+    /* cor de fundo de quando esta selecionado */
 }
 
 #versionscheck:checked+#t4 h1 {
     color: var(--bgcolor);
+    /* cor de quando esta selecionado */
     cursor: pointer;
 }
 
@@ -293,7 +299,7 @@ nav li {
     position: absolute;
     top: 100%;
     z-index: -1;
-    
+
 }
 
 .abatext {
@@ -309,10 +315,12 @@ nav li {
 p {
     color: var(--bgcolor);
 }
+
 .abatext h2 {
     font: var(--font);
     font-weight: 600;
 }
+
 .abatext p {
     font: var(--font);
     font-weight: 400;
@@ -337,10 +345,91 @@ p {
 
 .abacontent img {
     height: 100%;
-    width: 35%;
+    width: 38%;
     border-bottom-right-radius: 25px;
     border-top-right-radius: 25px;
     right: -2px;
     position: relative;
     z-index: -100;
+}
+
+#gamescheck:checked+#t1 h1 {
+    width: 5ch;
+    white-space: nowrap;
+    overflow: hidden;
+    text-align: center;
+    animation: typing 0.6s steps(7), blinking 0.5s infinite step-end alternate;
+}
+
+#rankingscheck:checked+#t2 h1 {
+    width: 8ch;
+    white-space: nowrap;
+    overflow: hidden;
+    text-align: center;
+    animation: typing 0.6s steps(10), blinking 0.5s infinite step-end alternate;
+}
+
+#profilecheck:checked+#t3 h1 {
+    width: 6ch;
+    white-space: nowrap;
+    overflow: hidden;
+    text-align: center;
+    animation: typing 0.6s steps(8), blinking 0.5s infinite step-end alternate;
+}
+
+#versionscheck:checked+#t4 h1 {
+    width: 7ch;
+    white-space: nowrap;
+    overflow: hidden;
+    text-align: center;
+    animation: typing 0.6s steps(9), blinking 0.5s infinite step-end alternate;
+}
+#rankingscheck:checked+#rankings-content img {
+    animation: animation_img 3s infinite;
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+}
+
+@keyframes blinking {
+    50% {
+        border-color: transparent;
+    }
+}
+
+@keyframes animation_img {
+    0% {
+        .abacontent img {
+            opacity: 1;
+        }
+
+    }
+
+    25% {
+        .abacontent img {
+            opacity: 0;
+        }
+
+
+    }
+
+    50% {
+        .abacontent img {
+            opacity: 1;
+        }
+
+
+    }
+
+    75% {
+        .abacontent img {
+            opacity: 0;
+        }
+
+
+    }
+}
 }
