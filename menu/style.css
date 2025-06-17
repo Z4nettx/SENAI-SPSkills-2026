@@ -84,7 +84,7 @@ input:checked+label .linha3 {
 }
 
 .divmenu {
-    border: 3px solid white
+    border: 3px solid white;
 }
 
 nav {
@@ -292,6 +292,7 @@ nav li {
 .abacontent {
     display: flex;
     height: 50vh;
+    width: 80vw;
     border-bottom-right-radius: 25px;
     border-top-right-radius: 25px;
     border-bottom-left-radius: 25px;
@@ -299,6 +300,7 @@ nav li {
     position: absolute;
     top: 100%;
     z-index: -1;
+    overflow: hidden;
 
 }
 
@@ -309,6 +311,16 @@ nav li {
     padding-left: 4%;
     padding-right: 2%;
     padding-bottom: 5%;
+}
+
+.abacontent img {
+    height: 100%;
+    width: 38%;
+    border-bottom-right-radius: 25px;
+    border-top-right-radius: 25px;
+    right: -50%;
+    position: relative;
+    z-index: -100;
 }
 
 .abatext h2,
@@ -343,16 +355,6 @@ p {
     background-color: var(--versions);
 }
 
-.abacontent img {
-    height: 100%;
-    width: 38%;
-    border-bottom-right-radius: 25px;
-    border-top-right-radius: 25px;
-    right: -2px;
-    position: relative;
-    z-index: -100;
-}
-
 #gamescheck:checked+#t1 h1 {
     width: 5ch;
     white-space: nowrap;
@@ -384,9 +386,6 @@ p {
     text-align: center;
     animation: typing 0.6s steps(9), blinking 0.5s infinite step-end alternate;
 }
-#rankingscheck:checked+#rankings-content img {
-    animation: animation_img 3s infinite;
-}
 
 @keyframes typing {
     from {
@@ -400,36 +399,127 @@ p {
     }
 }
 
-@keyframes animation_img {
-    0% {
-        .abacontent img {
-            opacity: 1;
-        }
-
-    }
-
-    25% {
-        .abacontent img {
-            opacity: 0;
-        }
-
-
-    }
-
-    50% {
-        .abacontent img {
-            opacity: 1;
-        }
-
-
-    }
-
-    75% {
-        .abacontent img {
-            opacity: 0;
-        }
-
-
-    }
+#gamescheck:checked ~ #games-content img {
+    transition: ease-in-out 0.5s;
+    right: 0%;
 }
+#rankingscheck:checked~#rankings-content img {
+    transition: ease-in-out 0.5s;
+    right: 0%;
+}
+#profilecheck:checked~#profile-content img {
+    transition: ease-in-out 0.5s;
+    right: 0%;
+}
+#versionscheck:checked~#versions-content img {
+    transition: ease-in-out 0.5s;
+    right: 0%;
+}
+
+.about {
+    position: relative;
+    top: 600px;
+    flex-direction: column;
+    justify-content: space-evenly;
+    display: flex;
+    width: 80vw;
+    height: 17vh;
+    font: var(--font);
+    color: #ffff;
+    left: 235px;
+
+}
+
+.divabout {
+    background: linear-gradient(to left, var(--bgcolor), white);
+    height: 4px;
+
+}
+
+.about h1 {
+    font-weight: 600;
+}
+
+.content-about {
+    width: 80vw;
+    height: 50vh;
+    justify-content: space-between;
+}
+
+.about p {
+    color: #ffff;
+    font-weight: 400;
+    word-break: break-all;
+    text-align: justify;
+    width: 50vw;
+}
+
+.logo-animada {
+    position: relative;
+    display: flex;
+    width: 20vw;
+    height: 17vh;
+    overflow: hidden;
+    border-radius: 30px;
+    justify-content: center;
+
+}
+
+.logo-animada span {
+    width: 70%;
+    height: 100%;
+    position: absolute;
+    rotate: 60deg;
+    z-index: -1;
+    left: -100%;
+    
+}
+
+.logo-animada span:nth-child(2) {
+    background-color: var(--games);
+    animation: spin 5s linear infinite;
+}
+
+.logo-animada span:nth-child(3) {
+    background-color: var(--rankings);
+    animation: spin 5s linear infinite;
+    animation-delay: 0.5s;
+}
+
+.logo-animada span:nth-child(4) {
+    background-color: var(--profile);
+    animation: spin 5s linear infinite;
+    animation-delay: 1s;
+}
+
+.logo-animada span:nth-child(5) {
+    background-color: var(--versions);
+    animation: spin 5s linear infinite;
+    animation-delay: 1.5s;
+}
+
+.logo-animada img {
+    height: 121px;
+    width: 441px;
+    transform: scale(0.75);
+    position: relative;
+    align-self: center;
+    z-index: 1;
+}
+
+ .logo-animada:nth-child(1)::after {
+    content: '';
+    background-color: var(--bgcolor);
+    align-self: center;
+    border-radius: 25px;
+    height: 91%;
+    width: 95%;
+    position: absolute;
+
+}
+
+@keyframes spin {
+    100% {
+        left: 132%;
+    }
 }
