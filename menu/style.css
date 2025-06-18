@@ -103,6 +103,7 @@ nav {
     left: 150vw;
     flex-direction: column;
     top: 0;
+    z-index: 2;
 
 }
 
@@ -153,7 +154,6 @@ nav li {
     height: 6px;
     width: 75vw;
     display: flex;
-    z-index: -1;
 }
 
 .section-content {
@@ -197,7 +197,7 @@ nav li {
 }
 
 #gamescheck:checked~#games-content {
-    opacity: 100;
+    display: flex;
 }
 
 #gamescheck:checked+#t1 {
@@ -222,7 +222,7 @@ nav li {
 }
 
 #rankingscheck:checked~#rankings-content {
-    opacity: 100;
+    display: flex;
 }
 
 #rankingscheck:checked+#t2 {
@@ -247,7 +247,7 @@ nav li {
 }
 
 #profilecheck:checked~#profile-content {
-    opacity: 100;
+    display: flex;
 }
 
 #profilecheck:checked+#t3 {
@@ -275,7 +275,7 @@ nav li {
 }
 
 #versionscheck:checked~#versions-content {
-    opacity: 100;
+    display: flex;
 }
 
 #versionscheck:checked+#t4 {
@@ -290,13 +290,12 @@ nav li {
 }
 
 .abacontent {
-    display: flex;
+    display: none;
     height: 50vh;
     width: 80vw;
     border-bottom-right-radius: 25px;
     border-top-right-radius: 25px;
     border-bottom-left-radius: 25px;
-    opacity: 0;
     position: absolute;
     top: 100%;
     z-index: -1;
@@ -313,14 +312,16 @@ nav li {
     padding-bottom: 5%;
 }
 
-.abacontent img {
+main img {
     height: 100%;
     width: 38%;
     border-bottom-right-radius: 25px;
     border-top-right-radius: 25px;
     right: -50%;
     position: relative;
-    z-index: -100;
+    z-index: 1;
+    display: none;
+    transition: 0.7s linear;
 }
 
 .abatext h2,
@@ -337,6 +338,7 @@ p {
     font: var(--font);
     font-weight: 400;
     text-align: justify;
+    width: 60%;
 }
 
 #games-content {
@@ -360,7 +362,7 @@ p {
     white-space: nowrap;
     overflow: hidden;
     text-align: center;
-    animation: typing 0.6s steps(7), blinking 0.5s infinite step-end alternate;
+    animation: typing 0.7s steps(7);
 }
 
 #rankingscheck:checked+#t2 h1 {
@@ -368,7 +370,7 @@ p {
     white-space: nowrap;
     overflow: hidden;
     text-align: center;
-    animation: typing 0.6s steps(10), blinking 0.5s infinite step-end alternate;
+    animation: typing 0.7s steps(10);
 }
 
 #profilecheck:checked+#t3 h1 {
@@ -376,7 +378,7 @@ p {
     white-space: nowrap;
     overflow: hidden;
     text-align: center;
-    animation: typing 0.6s steps(8), blinking 0.5s infinite step-end alternate;
+    animation: typing 0.7s steps(8);
 }
 
 #versionscheck:checked+#t4 h1 {
@@ -384,7 +386,7 @@ p {
     white-space: nowrap;
     overflow: hidden;
     text-align: center;
-    animation: typing 0.6s steps(9), blinking 0.5s infinite step-end alternate;
+    animation: typing 0.7s steps(9);
 }
 
 @keyframes typing {
@@ -393,26 +395,16 @@ p {
     }
 }
 
-@keyframes blinking {
-    50% {
-        border-color: transparent;
-    }
-}
-
 #gamescheck:checked ~ #games-content img {
-    transition: ease-in-out 0.5s;
     right: 0%;
 }
 #rankingscheck:checked~#rankings-content img {
-    transition: ease-in-out 0.5s;
     right: 0%;
 }
 #profilecheck:checked~#profile-content img {
-    transition: ease-in-out 0.5s;
     right: 0%;
 }
 #versionscheck:checked~#versions-content img {
-    transition: ease-in-out 0.5s;
     right: 0%;
 }
 
@@ -466,36 +458,33 @@ p {
 }
 
 .logo-animada span {
-    width: 70%;
-    height: 100%;
+    width: 100%;
+    height: 110%;
+    margin: 0;
+    padding: 0;
     position: absolute;
-    rotate: 60deg;
-    z-index: -1;
+    rotate: -60deg;
     left: -100%;
-    
+    animation: spin 5s linear infinite;
 }
 
 .logo-animada span:nth-child(2) {
     background-color: var(--games);
-    animation: spin 5s linear infinite;
 }
 
 .logo-animada span:nth-child(3) {
     background-color: var(--rankings);
-    animation: spin 5s linear infinite;
-    animation-delay: 0.5s;
+    animation-delay: 1.3s;
 }
 
 .logo-animada span:nth-child(4) {
     background-color: var(--profile);
-    animation: spin 5s linear infinite;
-    animation-delay: 1s;
+    animation-delay: 2.5s;
 }
 
 .logo-animada span:nth-child(5) {
     background-color: var(--versions);
-    animation: spin 5s linear infinite;
-    animation-delay: 1.5s;
+    animation-delay: 3.7s;
 }
 
 .logo-animada img {
@@ -520,6 +509,6 @@ p {
 
 @keyframes spin {
     100% {
-        left: 132%;
+        left: 90%;
     }
 }
