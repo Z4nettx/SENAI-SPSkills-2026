@@ -3,25 +3,30 @@
 session_start();
 include 'connection.php';
 
+$mensagem = "";
+$_SESSION['tabela'] = 'amenity';
 if (!isset($_SESSION['usuario'])) {
     header('Location: index.php');
     exit();
 }
-$sql = "
-    SELECT 
-        r.address,
-        r.parkingspace_qt,
-        r.area,
-        r.toilet_qt,
-        r.rooms_qt,
-        r.value,
-        t.name AS tipo
-FROM realty r
-JOIN realtytype t ON r.realTytypeId = t.id
-";
-$resultado = $conn->query($sql);
+if ($_POST) {
+    $comodidade = $_POST['comodidade'] ?? '';
+
+    if (empty($comodidade)) {
+        $mensagem = "Preencha os campos corretamente";
+        exit();
+    }
 
 
+    $sql = "INSERT INTO amenity (name) VALUES ('$comodidade')";
+    $conn->query($sql);
+
+    $mensagem = "Comodidade cadastrada com sucesso";
+}
+
+
+$sql_select = "SELECT * from amenity";
+$resultado = $conn->query($sql_select);
 ?>
 
 <!DOCTYPE html>
@@ -56,10 +61,10 @@ $resultado = $conn->query($sql);
                     </p>
                 </div>
                 <nav class="d-flex align-items-center gap-5">
-                    <a class="text-decoration-none text-dark" href="imoveis.php">Gerir Imóveis</a>
-                    <a class="text-decoration-none text-dark" href="usuarios.php">Gerir Usuários</a>
-                    <a class="text-decoration-none text-dark" href="estados.php">Gerir Estados</a>
-                    <a class="text-decoration-none text-dark" href="comodidades.php">Gerir Comodidades</a>
+                    <a class="text-decoration-none text-dark" href="realty.php">Gerir Imóveis</a>
+                    <a class="text-decoration-none text-dark" href="user.php">Gerir Usuários</a>
+                    <a class="text-decoration-none text-dark" href="state.php">Gerir Estados</a>
+                    <a class="text-decoration-none text-dark" href="amenity.php">Gerir Comodidades</a>
                     <a class="text-decoration-none text-dark" href="contact.php">Contato de usuário</a>
                     <div class="d-flex align-items-center gap-3">
                         <a class="text-decoration-none text-white btn px-3 py-2 btn-primary rounded-0 rounded-bottom-right rounded-top-left">
@@ -79,36 +84,63 @@ $resultado = $conn->query($sql);
             </div>
         </section>
     </header>
-    <main class="mt-5">
-        <h1>Gerir Estados</h1>
+    <main style="margin-top: 150px;">
+        <h1>Gerir comodidades</h1>
+        <?php if (!empty($mensagem)): ?>
+            <p><?= $mensagem ?></p>
+        <?php endif; ?>
         <section class="mt-5 p-5">
             <?php if ($resultado->num_rows > 0): ?>
                 <div class="bg-primary fs-1 py-4 pe-5 d-flex align-items-center justify-content-end text-white w-25 m-0 rounded-bottom-right">
-                    Imóveis a venda:
+                    Comodidades:
                 </div>
-                <div class="container d-flex align-items-center justify-content-between mt-4">
+                <div class="container align-items-center justify-content-between mt-4">
                     <!-- Card : Início -->
-                    <?php while ($imovel = $resultado->fetch_assoc()): ?>
-                        <div>
-                            <div>
-                                <span></span>
-                                <span></span>
-                                <span></span>
-                                <span></span>
-                                <span></span>
-                            </div>
-                        </div>
-                    <?php endwhile; ?>
+                    <table class="table table-bordered border-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Ações</th>
+                        </tr>
+                        <?php while ($amenity = $resultado->fetch_assoc()): ?>
+                            <tr>
+
+                                <td><?= $amenity['id'] ?></td>
+                                <td><?= $amenity['name'] ?></td>
+                                <td>
+                                    <a href="edit_amenity.php?id=<?= $amenity['id'] ?>">
+                                        <p>Editar</p>
+                                    </a>
+                                    <a href="delete.php?id=<?= $amenity['id'] ?>">
+                                        <p>Excluir</p>
+                                    </a>
+                                </td>
+
+                            </tr>
+                        <?php endwhile; ?>
+                    </table>
+
+                    <div class="container d-flex align-items-center justify-content-between mt-4">
+
+                        <form method="POST" class="d-flex flex-column col-3 p-3 border rounded-3 border-1 border-dark card-add-comodidade">
+                            <h5>Adicione uma comodidade</h5>
+                            <label for="comodidade">Comodidade:</label>
+                            <input type="text" id="comodidade" name="comodidade">
+                            <button type="submit" class="btn btn-info">cadastrar</button>
+                        </form>
+                    </div>
                 <?php else: ?>
-                    <h4>Nenhum Estado encontrado.</h4>
-                    <h5>Adicione um Estado:</h5>
-                    <form method="POST" class="d-flex flex-column col-3 p-3 border rounded-3 border-1 border-dark card-add-estado">
-                        <label for="nome_estado">nome:</label>
-                        <input type="text" id="nome_estado" class="form-control" name="nome_estado">
-                        <label for="sigla_estado">Sigla Estado:</label>
-                        <input type="text" id="sigla_estado" class="form-control"  maxlength="2" name="sigla_estado">
+                    <h4>Nenhuma comodidade encontrada.</h4>
+
+                    <form method="POST" class="d-flex flex-column col-3 p-3 border rounded-3 border-1 border-dark card-add-comodidade">
+                        <h5>Adicione uma comodidade</h5>
+                        <label for="comodidade">Comodidade:</label>
+                        <input type="text" id="comodidade" name="comodidade">
+                        <button type="submit" class="btn btn-info">cadastrar</button>
                     </form>
                 <?php endif; ?>
+                </div>
+        </section>
     </main>
     <script src="assets/js/bootstrap.min.js"></script>
     <style>
@@ -116,8 +148,8 @@ $resultado = $conn->query($sql);
             height: 80vh;
         }
 
-        .card-add-estado {
-            height: 30vh;
+        .card-add-comodidade {
+            height: 50vh;
             width: 35vh;
             overflow: hidden;
             overflow-y: scroll;

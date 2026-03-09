@@ -7,11 +7,12 @@ if (!isset($_SESSION['usuario'])) {
     exit();
 }
 if (isset($_GET['id'])) {
-    $user_id = $_GET['id'];
-
-    $sql = "DELETE from usuario WHERE id=$user_id";
+    $id = $_GET['id'];
+    $tabela = $_SESSION['tabela'];
+    
+    $sql = "DELETE from $tabela WHERE id=$id";
     $conn->query($sql);
-
-    header('Location: usuarios.php');
+    
+    header("Location: $tabela.php");
     exit();
 }

@@ -9,34 +9,6 @@ if (!isset($_SESSION['usuario'])) {
     exit();
 }
 
-if ($_POST) {
-    $email = $_POST['email'] ?? '';
-    $senha = $_POST['senha'] ?? '';
-    $confirmSenha = $_POST['confirmSenha'] ?? '';
-
-    if (empty($email) || empty($senha) || empty($confirmSenha)) {
-        echo "Campos vazios. Tente novamente";
-        header('Location: admin.php');
-        exit();
-    }
-    if ($senha != $confirmSenha) {
-        echo "As senhas não correspondem";
-        return;
-    }
-    $sql = "SELECT * from usuario WHERE username='$email'";
-    $resultado = $conn->query($sql);
-
-    if ($resultado->num_rows > 0) {
-        echo "Este usuário já existe.";
-        return;
-    } else {
-        $sql = "INSERT INTO usuario (username, password) VALUES ('$email', '$senha_hash')";
-        $conn->query($sql);
-        header('Location: admin.php');
-        exit();
-    }
-}
-
 ?>
 
 <!DOCTYPE html>
@@ -94,34 +66,8 @@ if ($_POST) {
             </div>
         </section>
     </header>
-    <main class="mt-5 pt-5">
-        <div class="container mt-5 pt-5">
-            <h1 class="text-primary text-center mb-5">Painel de administrador</h1>
-            <h2 class="text-primary mb-5">Cadastre um usuário</h2>
-            <div class="w-100 d-flex align-items-center justify-content-center">
-                <!-- Formulário de Login -->
-                <form method="POST" class="border-dark-subtle border w-50 p-5 d-flex flex-column align-items-center justify-content-center gap-5 rounded rounded-3">
-                    <span class="fs-1 fw-bold text-info">CADASTRO</span>
-                    <div class="d-flex flex-column w-100 gap-3">
-                        <!-- Inserir Email -->
-                        <div class="form-floating w-100">
-                            <input type="Email" class="form-control" name="email" id="email" placeholder="Email">
-                            <label>Email</label>
-                        </div>
-                        <!-- Inserir Senha -->
-                        <div class="form-floating w-100">
-                            <input type="password" class="form-control" name="senha" id="senha" placeholder="Senha">
-                            <label>Senha</label>
-                        </div>
-                        <div class="form-floating w-100">
-                            <input type="password" class="form-control" name="confirmSenha" id="confirmSenha" placeholder="Senha">
-                            <label>Confirme a senha</label>
-                        </div>
-                    </div>
-                    <button type="submit" class="mt-5 btn btn-info text-light px-5 py-3 fs-5">Cadastrar</button>
-                </form>
-            </div>
-        </div>
+    <main class="d-flex align-items-center justify-content-center" style="height: 100vh; width: 100vw;">
+        <h1 class="text-center">Painel Admin: navegue pela navbar</h1>
     </main>
     <script src="assets/js/bootstrap.min.js"></script>
 </body>

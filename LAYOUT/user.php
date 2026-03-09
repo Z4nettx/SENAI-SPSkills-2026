@@ -8,6 +8,8 @@ if (!isset($_SESSION['usuario'])) {
 }
 $sql = "SELECT * from usuario";
 $result = $conn->query($sql);
+$_SESSION['tabela'] = 'user';
+
 
 if ($_POST) {
     $email = $_POST['email'] ?? '';
@@ -21,10 +23,10 @@ if ($_POST) {
         echo "As senhas não correspondem";
     } else {
         $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
-        $sql = "INSERT INTO usuario (username, password, registration_date) VALUES ('$email', '$senhaHash', NOW()";
+        $sql = "INSERT INTO usuario (username, password, registration_date) VALUES ('$email', '$senhaHash', NOW())";
         $conn->query($sql);
 
-        header('Location: usuarios.php');
+        header('Location: user.php');
         exit();
     }
 }
@@ -62,10 +64,10 @@ if ($_POST) {
                     </p>
                 </div>
                 <nav class="d-flex align-items-center gap-5">
-                    <a class="text-decoration-none text-dark" href="imoveis.php">Gerir Imóveis</a>
-                    <a class="text-decoration-none text-dark" href="usuarios.php">Gerir Usuários</a>
-                    <a class="text-decoration-none text-dark" href="estados.php">Gerir Estados</a>
-                    <a class="text-decoration-none text-dark" href="comodidades.php">Gerir Comodidades</a>
+                    <a class="text-decoration-none text-dark" href="realty.php">Gerir Imóveis</a>
+                    <a class="text-decoration-none text-dark" href="user.php">Gerir Usuários</a>
+                    <a class="text-decoration-none text-dark" href="state.php">Gerir Estados</a>
+                    <a class="text-decoration-none text-dark" href="amenity.php">Gerir Comodidades</a>
                     <a class="text-decoration-none text-dark" href="contact.php">Contato de usuário</a>
                     <div class="d-flex align-items-center gap-3">
                         <a class="text-decoration-none text-white btn px-3 py-2 btn-primary rounded-0 rounded-bottom-right rounded-top-left">
@@ -103,15 +105,16 @@ if ($_POST) {
             </div>
             <div class="container-fluid d-flex flex-column p-5">
                 <h1 class="text-dark">Usuários do sistema:</h1>
-                <?php while ($usuario = $result->fetch_assoc()): ?>
-                    <table class="table table-bordered border-dark">
-                        <tr>
-                            <th scope="col">ID</th>
-                            <th scope="col">Email</th>
-                            <th scope="col">Data de registro</th>
-                            <th scope="col">Último login</th>
-                            <th scope="col">Ações</th>
-                        </tr>
+
+                <table class="table table-bordered border-dark">
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Data de registro</th>
+                        <th scope="col">Último login</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                    <?php while ($usuario = $result->fetch_assoc()): ?>
                         <tr>
                             <td scope="row"><?= $usuario['id'] ?></td>
                             <td scope="row"><?= $usuario['username'] ?></td>
@@ -128,19 +131,15 @@ if ($_POST) {
                                 </span>
                             </td>
                         </tr>
-                    </table>
-                <?php endwhile; ?>
+                    <?php endwhile; ?>
+                </table>
+
 
             </div>
 
         </div>
     </main>
     <style>
-        header {
-            opacity: 0;
-            /* display: none; */
-        }
-
         main {
             height: 75vh;
             width: 100vw;
