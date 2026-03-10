@@ -25,7 +25,7 @@ if ($_POST) {
     if ($resultado->num_rows > 0) {
         $user_info = $resultado->fetch_assoc();
         $_SESSION['usuario'] = $user_info;
-        $sql = "UPDATE usuario SET last_login_date = NOW() WHERE username=$email";
+        $sql = "UPDATE usuario SET last_login_date = NOW() WHERE username='$email'";
         $conn->query($sql);
         header('Location: admin.php');
         exit();

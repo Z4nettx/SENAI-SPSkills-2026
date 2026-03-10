@@ -64,6 +64,8 @@ $resultado = $conn->query($sql);
                     <a class="text-decoration-none text-dark" href="user.php">Gerir Usuários</a>
                     <a class="text-decoration-none text-dark" href="state.php">Gerir Estados</a>
                     <a class="text-decoration-none text-dark" href="amenity.php">Gerir Comodidades</a>
+                    <a class="text-decoration-none text-dark" href="city.php">Gerir Cidades</a>
+                    <a class="text-decoration-none text-dark" href="neighborhood.php">Gerir Bairros</a>
                     <a class="text-decoration-none text-dark" href="contact.php">Contato de usuário</a>
                     <div class="d-flex align-items-center gap-3">
                         <a class="text-decoration-none text-white btn px-3 py-2 btn-primary rounded-0 rounded-bottom-right rounded-top-left">

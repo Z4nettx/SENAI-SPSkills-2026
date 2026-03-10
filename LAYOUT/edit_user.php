@@ -49,7 +49,7 @@ if (isset($_GET['id'])) {
 </head>
 
 <body>
-    <!-- <header class="position-fixed top-0 z-3 w-100">
+    <header class="position-fixed top-0 z-3 w-100">
         <section class="py-1 bg-dark">
             <div class="container d-flex align-items-center justify-content-end gap-5 text-light">
                 <span>+55 11 9999 88888</span>
@@ -89,7 +89,7 @@ if (isset($_GET['id'])) {
                 </nav>
             </div>
         </section>
-    </header>  -->
+    </header> 
     <main class="mt-5 pt-5">
         <?php while ($usuario = $resultado_busca->fetch_assoc()): ?>
         <div class="container mt-5 pt-5">

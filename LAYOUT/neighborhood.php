@@ -10,15 +10,15 @@ if (!isset($_SESSION['usuario'])) {
     exit();
 }
 if ($_POST) {
-    $comodidade = $_POST['comodidade'] ?? '';
+    $neighborhood_name = $_POST['neighborhood_name'] ?? '';
 
-    if (empty($comodidade)) {
+    if (empty($neighborhood_name)) {
         $mensagem = "Preencha os campos corretamente";
         exit();
     }
 
 
-    $sql = "INSERT INTO amenity (name) VALUES ('$comodidade')";
+    $sql = "INSERT INTO neighborhood (name) VALUES ('$neighborhood_name')";
     $conn->query($sql);
 
     $mensagem = "Bairro cadastrado com sucesso";
@@ -65,6 +65,8 @@ $resultado = $conn->query($sql_select);
                     <a class="text-decoration-none text-dark" href="user.php">Gerir Usuários</a>
                     <a class="text-decoration-none text-dark" href="state.php">Gerir Estados</a>
                     <a class="text-decoration-none text-dark" href="amenity.php">Gerir Comodidades</a>
+                    <a class="text-decoration-none text-dark" href="city.php">Gerir Cidades</a>
+                    <a class="text-decoration-none text-dark" href="neighborhood.php">Gerir Bairros</a>
                     <a class="text-decoration-none text-dark" href="contact.php">Contato de usuário</a>
                     <div class="d-flex align-items-center gap-3">
                         <a class="text-decoration-none text-white btn px-3 py-2 btn-primary rounded-0 rounded-bottom-right rounded-top-left">
@@ -85,14 +87,14 @@ $resultado = $conn->query($sql_select);
         </section>
     </header>
     <main style="margin-top: 150px;">
-        <h1>Gerir comodidades</h1>
+        <h1>Gerir bairros</h1>
         <?php if (!empty($mensagem)): ?>
             <p><?= $mensagem ?></p>
         <?php endif; ?>
         <section class="mt-5 p-5">
             <?php if ($resultado->num_rows > 0): ?>
                 <div class="bg-primary fs-1 py-4 pe-5 d-flex align-items-center justify-content-end text-white w-25 m-0 rounded-bottom-right">
-                    Comodidades:
+                    Bairros:
                 </div>
                 <div class="container align-items-center justify-content-between mt-4">
                     <!-- Card : Início -->
@@ -123,19 +125,19 @@ $resultado = $conn->query($sql_select);
                     <div class="container d-flex align-items-center justify-content-between mt-4">
 
                         <form method="POST" class="d-flex flex-column col-3 p-3 border rounded-3 border-1 border-dark card-add-comodidade">
-                            <h5>Adicione uma comodidade</h5>
-                            <label for="comodidade">Comodidade:</label>
-                            <input type="text" id="comodidade" name="comodidade">
+                            <h5>Adicione um bairro</h5>
+                            <label for="neighborhood_name">Bairro:</label>
+                            <input type="text" id="neighborhood_name" name="neighborhood_name">
                             <button type="submit" class="btn btn-info">cadastrar</button>
                         </form>
                     </div>
                 <?php else: ?>
-                    <h4>Nenhuma comodidade encontrada.</h4>
+                    <h4>Nenhum bairro encontrado.</h4>
 
                     <form method="POST" class="d-flex flex-column col-3 p-3 border rounded-3 border-1 border-dark card-add-comodidade">
-                        <h5>Adicione uma comodidade</h5>
-                        <label for="comodidade">Comodidade:</label>
-                        <input type="text" id="comodidade" name="comodidade">
+                        <h5>Adicione um bairro</h5>
+                        <label for="neighborhood_name">Bairro:</label>
+                        <input type="text" id="neighborhood_name" name="neighborhood_name">
                         <button type="submit" class="btn btn-info">cadastrar</button>
                     </form>
                 <?php endif; ?>
