@@ -1,6 +1,4 @@
 <?php
-
-
 session_start();
 include 'connection.php';
 
@@ -43,10 +41,10 @@ if (!isset($_SESSION['usuario'])) {
                     </p>
                 </div>
                 <nav class="d-flex align-items-center gap-5">
-                    <a class="text-decoration-none text-dark" href="imoveis.php">Gerir Imóveis</a>
-                    <a class="text-decoration-none text-dark" href="usuarios.php">Gerir Usuários</a>
-                    <a class="text-decoration-none text-dark" href="estados.php">Gerir Estados</a>
-                    <a class="text-decoration-none text-dark" href="comodidades.php">Gerir Comodidades</a>
+                    <a class="text-decoration-none text-dark" href="realty.php">Gerir Imóveis</a>
+                    <a class="text-decoration-none text-dark" href="user.php">Gerir Usuários</a>
+                    <a class="text-decoration-none text-dark" href="state.php">Gerir Estados</a>
+                    <a class="text-decoration-none text-dark" href="amenity.php">Gerir Comodidades</a>
                     <a class="text-decoration-none text-dark" href="contact.php">Contato de usuário</a>
                     <div class="d-flex align-items-center gap-3">
                         <a class="text-decoration-none text-white btn px-3 py-2 btn-primary rounded-0 rounded-bottom-right rounded-top-left">

@@ -9,8 +9,14 @@ if (!isset($_SESSION['usuario'])) {
 if (isset($_GET['id'])) {
     $id = $_GET['id'];
 
-    $sqlbuscar = "SELECT * from usuario WHERE id=$id";
-    $conn->query($sqlbuscar);
+    $sqlbuscar = "SELECT * from state WHERE id=$id";
+    $result = $conn->query($sqlbuscar);
+    $estado = $result->fetch_assoc();
+
+    if ($_POST) {
+        $nome_estado = $_POST['nome_estado'] ?? '';
+        $sigla_estado = $_POST['sigla_estado'] ?? '';
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -70,11 +76,11 @@ if (isset($_GET['id'])) {
     </header>
     <main style="margin-top: 250px;">
         <form method="POST" class="d-flex flex-column col-3 p-3 border rounded-3 border-1 border-dark card-add-estado">
-            <h5>Adicione um Estado:</h5>
+            <h5>Edite o estado "<?= $estado['name'] ?>":</h5>
             <label for="nome_estado">nome:</label>
-            <input type="text" id="nome_estado" class="form-control" name="nome_estado">
+            <input type="text" id="nome_estado" class="form-control" name="nome_estado" required>
             <label for="sigla_estado">Sigla Estado:</label>
-            <input type="text" id="sigla_estado" class="form-control" maxlength="2" name="sigla_estado">
+            <input type="text" id="sigla_estado" class="form-control" maxlength="2" name="sigla_estado" required>
             <button type="submit" class="btn btn-info">cadastrar</button>
         </form>
     </main>
