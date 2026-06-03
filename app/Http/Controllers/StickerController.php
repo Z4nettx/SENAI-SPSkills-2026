@@ -8,8 +8,15 @@ use Illuminate\Support\Facades\Validator;
 
 class StickerController extends Controller
 {
-    public function showAlbum()
+    public function showAlbum(Request $request)
     {
+        $token = $request->bearerToken();
+        $tokens = Storage::disk('public')->get('tokens.json');
+        foreach ($tokens as $t) {
+            if ($t['token'] !== $token) {
+                return response()->json(['message' => 'Token Inválido'], 401);
+            }
+        }
         $albums = Storage::disk('public')->get('album.json');
         $users = Storage::disk('public')->get('users.json');
         foreach ($albums as $album) {
@@ -57,10 +64,16 @@ class StickerController extends Controller
 
     public function package(Request $request)
     {
+        $token = $request->bearerToken();
+        $tokens = Storage::disk('public')->get('tokens.json');
+        foreach ($tokens as $t) {
+            if ($t['token'] !== $token) {
+                return response()->json(['message' => 'Token Inválido'], 401);
+            }
+        }
         $stickersHandled = [];
         $stickers = collect(Storage::disk('public')->get('stickers.json'));
         $sticker = $stickers->random();
-        array_slice(json_decode($stickers, true), $sticker['order']);
         $stickersHandled[] = $sticker;
         $users = Storage::disk('public')->get('users.json');
         $users['handledStickers'] = $stickersHandled;
@@ -70,11 +83,21 @@ class StickerController extends Controller
 
     public function handledStickers(Request $request)
     {
+        $token = $request->bearerToken();
+        $tokens = Storage::disk('public')->get('tokens.json');
+        $userId = null;
+        foreach ($tokens as $t) {
+            if ($t['token'] !== $token) {
+                return response()->json(['message' => 'Token Inválido'], 401);
+            }
+            $userId = $t['user_id'];
+        }
         $users = Storage::disk('public')->get('users.json');
         foreach ($users as $user) {
-            if ($user['handledStickers']) {
-                return response()->json(['Figurinhas na mão' => $user['handledStickers']]);
-            }
+            if ($user['id'] === $userId)
+                if ($user['handledStickers']) {
+                    return response()->json(['Figurinhas na mão' => $user['handledStickers']]);
+                }
         }
 
         // returns handleds stickers
@@ -82,40 +105,52 @@ class StickerController extends Controller
 
     public function pinSticker(Request $request)
     {
+        $token = $request->bearerToken();
+        $tokens = Storage::disk('public')->get('tokens.json');
+        $userId = null;
+        foreach ($tokens as $t) {
+            if ($t['token'] !== $token) {
+                return response()->json(['message' => 'Token Inválido'], 401);
+            }
+            $userId = $t['user_id'];
+        }
         $order = $request->order;
         $users = Storage::disk('public')->get('users.json');
         $albums = Storage::disk('public')->get('album.json');
         $stickerSelected = null;
         $token = $request->bearerToken();
         $tokens = Storage::disk('public')->get('tokens.json');
-        foreach ($tokens as $t) {
-            if ($t['token'] !== $token) {
-                return response()->json(['message' => 'Token inválido'], 401);
-            }
-            if ($t['user_id'] === $user['id']) {
-                $userId = $user['id'];
-            }
-        }
+        $handled = null;
         foreach ($users as $user) {
             if ($user['id'] === $userId) {
                 $handled = $user['handledStickers'];
             }
         }
         foreach ($handled as $handledSticker) {
-           if ($handledSticker['order'] === $order) {
-               $stickerSelected = $handledSticker;
-           }
+            if ($handledSticker['order'] === $order) {
+                $stickerSelected = $handledSticker;
+            }
         }
-        foreach ($albums as $album) {
+        foreach ($albums as &$album) {
             if ($album['user_id'] === $userId) {
-                $nation = $album['nation'];
-                if ($stickerSelected['nation'] === $album[]) {}
+                $stickerNation = $stickerSelected['nation'];
+                $album[$stickerNation][] = $stickerSelected;
+                return response()->json(['message' => 'Figurinha colada com sucesso'], 201);
+
             }
         }
     }
 
     public function trade(Request $request)
     {
+        $token = $request->bearerToken();
+        $tokens = Storage::disk('public')->get('tokens.json');
+        $userId = null;
+        foreach ($tokens as $t) {
+            if ($t['token'] !== $token) {
+                return response()->json(['message' => 'Token Inválido'], 401);
+            }
+        }
         $validator = Validator::make($request->all(), [
             'offered' => 'required|integer',
             'desired' => 'required|integer',
@@ -127,20 +162,7 @@ class StickerController extends Controller
             $errors = $validator->failed();
             return response()->json(['message' => "$errors"]);
         }
-        $token = $request->bearerToken();
-        $userId = null;
-
-        foreach ($tokens as $t) {
-            if ($t['token'] === $token) {
-                $userId = $t['userId'];
-                break;
-            }
-        }
-        if (!$userId) {
-            return response()->json(['message' => 'Token Inválido'], 401);
-        }
         $stickerTraded = null;
-
         foreach ($users as &$user) {
             if ($user['id'] === $userId) {
                 foreach ($user['handledStickers'] as $index => $handledSticker) {
@@ -170,5 +192,54 @@ class StickerController extends Controller
 
     }
 
+    public function getTeam(Request $request, $team)
+    {
+        $stickers = collect(Storage::disk('public')->get('stickers.json'));
+        $nationStickers = $stickers->where('nation', $team);
+        return response()->json(['Team:' => $nationStickers], 200);
 
+    }
+
+    public function getStatus(Request $request)
+    {
+        $token = $request->bearerToken();
+        $tokens = Storage::disk('public')->get('tokens.json');
+        $users = Storage::disk('public')->get('users.json');
+        $albums = Storage::disk('public')->get('album.json');
+        $userId = null;
+        foreach ($tokens as $t) {
+            if ($t['token'] !== $token) {
+                return response()->json(['message' => 'Token Inválido'], 401);
+            }
+            $userId = $t['user_id'];
+        }
+
+        foreach ($users as $user) {
+            if ($user['id'] !== $userId) {
+                return response()->json(['message' => 'Usuário não encontrado'], 404);
+            }
+        }
+        foreach ($albums as $album) {
+            if ($album['user_id'] == $userId) {
+                $totalStickersGeral = count(json_decode(Storage::disk('public')->get('stickers.json'), true));
+                $ale = count($album['alemanha']);
+                $bra = count($album['brasil']);
+                $eng = count($album['inglaterra']);
+                $fra = count($album['franca']);
+                $por = count($album['portugal']);
+
+                $totalStickersAlbum = $ale + $bra + $eng + $fra + $por;
+                $percentage = ($totalStickersAlbum / $totalStickersGeral) / 100;
+                $missing = $totalStickersGeral - $totalStickersAlbum;
+                $stats = [
+                    'totalAlbum' => $totalStickersGeral,
+                    'pinned' => $totalStickersAlbum,
+                    'missing' => $missing,
+                    'conclusion_percentage' => "$percentage%",
+                ];
+                return response()->json(['Status do seu Album' => $stats]);
+
+            }
+        }
+    }
 }

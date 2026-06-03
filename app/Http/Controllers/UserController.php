@@ -2,11 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Resources\AlbumResource;
-use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
@@ -24,7 +21,7 @@ class UserController extends Controller
             $errors = $validator->failed();
             return response()->json(['message' => "Errors: $errors"]);
         }
-        $users = collect(Storage::disk('public')->get('users.json'));
+        $users = collect(json_decode(Storage::disk('public')->get('users.json'), true));
         $user = $users->where('name', $request->name)->first();
         if ($user) return response()->json(['message' => 'Usuário já cadastrado']);
         $user = [
@@ -36,8 +33,11 @@ class UserController extends Controller
             'handledStickers' => []
         ];
         $users[] = $user;
-        Storage::disk('public')->put('users.json', $users);
-        return response()->json(['message' => 'Usuário cadastrado com sucesso'], 201);
+        return response()->json(['message' => Storage::disk('public')->put('users.json', $users)]);
+        if (Storage::disk('public')->put('users.json', json_encode($users, JSON_PRETTY_PRINT))) {
+            return response()->json(['message' => 'Usuário cadastrado com sucesso'], 201);
+        }
+        return response()->json([$user['password']], 400);
     }
 
     public function login(Request $request)
@@ -62,8 +62,15 @@ class UserController extends Controller
         Storage::disk('public')->put('token.json', $token);
         return response()->json(['token' => $jwt], 201);
     }
-    public function logout(Request $request)
+    public function logout(Request $request) // precisa de auth
     {
+        $token = $request->bearerToken();
+        $tokens = Storage::disk('public')->get('tokens.json');
+        foreach ($tokens as $t) {
+            if ($t['token'] !== $token) {
+                return response()->json(['message' => 'Token Inválido'], 401);
+            }
+        }
         $request->user()->currentAccessToken()->delete();
         return response()->json(['message' => 'Logout realizado com sucesso'], 200);
     }
