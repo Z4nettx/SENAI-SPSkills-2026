@@ -1,0 +1,58 @@
+[
+    {
+        "id": 1,
+        "file": "./music/A começar em mim-Vocal Livre.mp3",
+        "name": "A Começar Em Mim",
+        "author": "Vocal Livre",
+        "year": 2017
+    },
+    {
+        "id": 2,
+        "file": "./music/Despedida-Roberto Carlos.mp3",
+        "name": "Despedida",
+        "author": "Roberto Carlos",
+        "year": 1974
+    },
+    {
+        "id": 3,
+        "file": "./music/Dias Melhores-Jota quest.mp3",
+        "name": "Dias Melhores",
+        "author": "Jota Quest",
+        "year": 2000
+    },
+    {
+        "id": 4,
+        "file": "./music/Kennto  O Tempo Pseudo Video ft Diego Karter.mp3",
+        "name": "O Tempo",
+        "author": "Kennto ft. Diego Karter",
+        "year": 2018
+    },
+    {
+        "id": 5,
+        "file": "./music/Orquestra Sinfonica Brasileira, Rogério Flausino-Tempo Perdido.mp3",
+        "name": "Tempo Perdido",
+        "author": "Orquestra Sinfônica Brasileira e Rogério Flausino",
+        "year": 2012
+    },
+    {
+        "id": 6,
+        "file": "./music/Pollo-Vagalumes.mp3",
+        "name": "Vagalumes",
+        "author": "Ivo Mozart e Pollo",
+        "year": 2012
+    },
+    {
+        "id": 7,
+        "file": "./music/Titas-É Preciso Saber Viver.mp3",
+        "name": "É Preciso Saber Viver",
+        "author": "Titãs",
+        "year": 1998
+    },
+    {
+        "id": 8,
+        "file": "./music/vamos fugir-Skank.mp3",
+        "name": "Vamos Fugir",
+        "author": "Skank",
+        "year": 2004
+    }
+]

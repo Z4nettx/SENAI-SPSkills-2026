@@ -1,0 +1,38 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+main {
+    display: flex;
+    place-content: center;
+    place-items: center;
+    width: 100vw;
+    flex-direction: column;
+    height: 100vh;
+}
+#botoes-tocar {
+    display: flex;
+    gap: 2rem;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+#botoes-tocar button {
+    width: 250px;
+    height: 250px;
+    border-radius: 20px;
+}
+#botoes-tocar button:nth-child(1) {
+    background-color: red;
+}
+#botoes-tocar button:nth-child(2) {
+    background-color: gold;
+}
+#botoes-tocar button:nth-child(3) {
+    background-color: limegreen;
+}
+#botoes-tocar button:nth-child(4) {
+    background-color: dodgerblue;
+}
