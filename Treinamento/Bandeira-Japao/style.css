@@ -1,0 +1,31 @@
+h1{
+    color: white;
+    margin-inline-start: 17px;
+    
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+}
+.circulo{
+    display: flex;
+    align-items: center;
+    background-color: red;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    margin-left: 35%;
+    
+}
+body{
+    display: flex;  /*display flex ou flexbox - permitir a movimentação de itens dentro da div*/
+    background-color: black;
+    justify-content: center;
+    margin-top: 70px;
+}
+.retangulo{
+    display: flex;
+    align-items: center;
+    height: 400px;
+    width: 700px;
+    background-color: white;
+    
+}
