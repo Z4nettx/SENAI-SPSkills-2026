@@ -1,0 +1,17 @@
+:root {
+    --green: #1d5839;
+    --lightgreen: #A4c3a2;
+    --yellow: #f4b860;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url("../../assets_prova/font/Poppins-Regular.ttf");
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body * {
+    font-family: 'Poppins', sans-serif;
+}

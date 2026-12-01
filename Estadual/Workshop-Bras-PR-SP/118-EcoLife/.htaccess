@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Define o cabeçalho de autorização para JWT/Bearer tokens caso o Apache bloqueie
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Permite acessar diretamente arquivos e pastas reais (imagens, css, etc.) se existirem
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Redireciona todas as outras requisições para o api.php preservando Query Strings (QSA)
+    RewriteRule ^(.*)$ api.php [QSA,L]
+</IfModule>
