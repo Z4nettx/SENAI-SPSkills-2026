@@ -1,0 +1,457 @@
+@font-face {
+    font-family: 'Biryani';
+    src: url(Biryani/Biryani-Regular.ttf);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --darkgrey: #13141a;
+    --white: #ffffff;
+    --yellow: #fda543;
+    --pink: #fa2f75;
+    --red: #fb3640;
+    --green: #17c69b;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--darkgrey);
+    color: var(--white);
+    font-family: 'Biryani';
+}
+
+header {
+    height: 15vh;
+    display: flex;
+    position: sticky;
+    top: 0;
+    background-color: var(--darkgrey);
+    justify-content: space-around;
+    align-items: center;
+    padding-left: 0%;
+    padding-right: 1%;
+    border-bottom: solid 1vh var(--white);
+    z-index: 1000;
+}
+
+header img {
+    height: 55%;
+}
+
+header label {
+    height: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    cursor: pointer;
+    z-index: 3;
+}
+
+header label span {
+    height: .5vh;
+    width: 5vw;
+    border-radius: 10px;
+    background-color: var(--white);
+    transition: all 0.5s linear;
+}
+
+nav {
+    z-index: 2;
+    position: fixed;
+    right: -50.5vw;
+    top: 0vh;
+    width: 50vw;
+    height: 100vh;
+    border-left: solid 1vh var(--white);
+    background-color: var(--darkgrey);
+    font-size: 2vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3%;
+    transition: all 0.5s ease-in-out;
+}
+
+nav span:hover {
+    font-style: italic;
+}
+
+#menucheck:checked~nav {
+    right: 0%;
+}
+
+#menucheck:checked+label :nth-child(1) {
+    transform: rotate(-45deg) translate(-0.9vw, 2.4vh);
+}
+
+#menucheck:checked+label :nth-child(2) {
+    opacity: 0;
+}
+
+#menucheck:checked+label :nth-child(3) {
+    transform: rotate(45deg) translate(-.3vw, -1vh);
+}
+
+main {
+    padding-left: 12vw;
+    padding-right: 12vw;
+}
+
+.slash {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 15vh;
+    justify-content: space-around;
+    font-size: 1.2em;
+}
+
+.slash span {
+    height: .5vh;
+    background-color: var(--white);
+    background: linear-gradient(to right, var(--white), var(--white), var(--darkgrey));
+}
+
+.sec1 {
+    height: 50vh;
+    width: 76vw;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 0 15% 20px 0;
+}
+
+.sec1 label {
+    height: 5vh;
+    width: 8.5vw;
+    font-size: 1rem;
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px 20px 0 0;
+    z-index: 0;
+}
+
+.retangulinhos {
+    display: flex;
+    gap: 2%;
+}
+
+#retangulinho1 {
+    background-color: var(--darkgrey);
+    border: 3px solid var(--yellow);
+    border-bottom: solid transparent;
+    color: var(--yellow);
+}
+
+#retangulinho2 {
+    background-color: var(--darkgrey);
+    border: 3px solid var(--green);
+    border-bottom: solid transparent;
+    color: var(--green);
+}
+
+#retangulinho3 {
+    background-color: var(--darkgrey);
+    border: 3px solid var(--red);
+    border-bottom: solid transparent;
+    color: var(--red);
+}
+
+#retangulinho4 {
+    background-color: var(--darkgrey);
+    border: 3px solid var(--pink);
+    border-bottom: solid transparent;
+    color: var(--pink);
+}
+
+#jogoscheck:checked~.retangulinhos #retangulinho1 {
+    background-color: var(--yellow);
+    color: var(--darkgrey);
+}
+
+#rankingscheck:checked~.retangulinhos #retangulinho2 {
+    background-color: var(--green);
+    color: var(--darkgrey);
+}
+
+#perfilcheck:checked~.retangulinhos #retangulinho3 {
+    background-color: var(--red);
+    color: var(--darkgrey);
+}
+
+#versionscheck:checked~.retangulinhos #retangulinho4 {
+    background-color: var(--pink);
+    color: var(--darkgrey);
+}
+
+.aba {
+    height: 100%;
+    display: none;
+    justify-content: space-evenly;
+    justify-content: start;
+    border-radius: 0 20px 20px 20px;
+    z-index: -1;
+}
+
+.abatext {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    text-align: justify;
+    width: 50%;
+    margin-left: 5%;
+    color: var(--darkgrey);
+}
+
+.sec1 img {
+    height: 44.5vh;
+    width: 30vw;
+    border-radius: 0 20px 20px 0;
+    position: absolute;
+    left: 100%;
+    top: 11%;
+    z-index: -1;
+    transition: all .5s linear;
+}
+
+#jogoscheck:checked~.jogosimg {
+    left: 61%;
+}
+
+#rankingscheck:checked~.rankingsimg {
+    left: 61%;
+}
+
+#perfilcheck:checked~.perfilimg {
+    left: 61%;
+}
+
+#versionscheck:checked~.versionsimg {
+    left: 61%;
+}
+
+#jogoscheck:checked~#abajogos {
+    display: flex;
+    background-color: var(--yellow);
+}
+
+#rankingscheck:checked~#abarankings {
+    display: flex;
+    background-color: var(--green);
+}
+
+#perfilcheck:checked~#abaperfil {
+    display: flex;
+    background-color: var(--red);
+}
+
+#versionscheck:checked~#abaversions {
+    display: flex;
+    background-color: var(--pink);
+}
+
+.about {
+    position: relative;
+    top: 100px;
+    flex-flow: column;
+    justify-content: space-between;
+    display: flex;
+    width: 100%;
+    height: 40vh;
+    font: var(--font);
+    color: #ffff;
+}
+
+.divabout {
+    background: linear-gradient(to left, var(--darkgrey), white);
+    height: 1vh;
+    width: 100%;
+}
+
+.about h1 {
+    font-weight: 600;
+    font-size: 2em;
+}
+
+.content-about {
+    display: flex;
+    width: 70vw;
+    height: 50vh;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.about p {
+    font-size: 1.5em;
+    text-align: justify;
+    width: 42vw;
+}
+
+.logo-animada {
+    position: relative;
+    display: flex;
+    width: 20vw;
+    height: 17vh;
+    overflow: hidden;
+    border-radius: 30px;
+    justify-content: center;
+
+}
+
+.logo-animada span {
+    width: 100%;
+    height: 110%;
+    position: absolute;
+    rotate: -60deg;
+    left: -100%;
+    animation: spin 5s linear infinite;
+}
+
+.logo-animada span:nth-child(2) {
+    background-color: var(--yellow);
+}
+
+.logo-animada span:nth-child(3) {
+    background-color: var(--green);
+    animation-delay: 1.3s;
+}
+
+.logo-animada span:nth-child(4) {
+    background-color: var(--red);
+    animation-delay: 2.5s;
+}
+
+.logo-animada span:nth-child(5) {
+    background-color: var(--pink);
+    animation-delay: 3.7s;
+}
+
+.logo-animada img {
+    height: 121px;
+    width: 441px;
+    transform: scale(0.75);
+    position: relative;
+    align-self: center;
+    z-index: 1;
+}
+
+.logo-animada:nth-child(1)::after {
+    content: '';
+    background-color: var(--darkgrey);
+    align-self: center;
+    border-radius: 25px;
+    height: 91%;
+    width: 95%;
+    position: absolute;
+
+}
+.glow {
+    position: absolute;
+    top: 37%;
+    left: 0.5%;
+    width: 19vw;
+    height: 17vh;
+    z-index: -1;
+    border-radius: 20px;
+    animation: pulse 2s infinite alternate;
+    background-color: rgba(255, 255, 255, 0.688);
+    filter: blur(15px);
+   
+}
+
+
+@keyframes spin {
+    100% {
+        left: 90%;
+    }
+}
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        
+    }
+
+    100% {
+        transform: scale(1.1);
+        
+    }
+}
+
+section.jogos {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1500px;
+    gap: 50px;
+    margin: 100px auto 0 auto;
+}
+.jogos > h1 {
+    font-size: 2em;
+}
+.jogos .quadrado {
+    flex: 0 0 calc(50% - 25px);
+    height: 500px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: transform 0.5s ease;
+}
+.jogos .quadrado img:hover {
+    transform: scale(1.2);
+}
+.jogos #q1 {
+    background: url(DemoGame.jpg) center/cover no-repeat;
+}
+
+.jogos #q2 {
+    background: url(DemoGame2.jpg) center/cover no-repeat;
+}
+
+.jogos #q3 {
+    background: url(DemoGameFinale.jpg) center/cover no-repeat;
+}
+
+.jogos #q4 {
+    background: url(DemoGameRemastered.jpg) center/cover no-repeat;
+}
+
+.info {
+    background-color: var(--yellow);
+    color: var(--darkgrey);
+    position: relative;
+    top: 90%;
+    padding: 1%;
+    transition: all 0.5s ease;
+}
+
+.quadrado:hover .info {
+    position: relative;
+    top: 73%;
+}
+.quadrado:hover #q3 {
+    position: relative;
+    top: 73%;
+}
+.jogos button {
+    width: 12vw;
+    height: 10vh;
+    font: 600 1.3em 'Biryani';
+    border-radius: 20px;
+    border: 2.5px solid var(--yellow);
+    background-color: var(--yellow);
+    margin: 50px auto;
+    transition: all 0.6s ease;
+    cursor: pointer;
+}
+.jogos button:hover {
+    transform: scale(1.3);
+    background-color: var(--darkgrey);
+    color: #fda543;
+}
