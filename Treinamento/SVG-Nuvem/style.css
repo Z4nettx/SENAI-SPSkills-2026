@@ -1,0 +1,33 @@
+svg circle {
+    transition: .5s ease;
+    stroke-dasharray: 0;
+}
+svg circle:hover {
+    stroke-dasharray: 360, 0;
+}
+.svg-nuvem {
+    /* 1. Definimos o traço e o espaço com o valor que você descobriu */
+    stroke-dasharray: 71488;
+
+    /* 2. Empurramos o traço totalmente para fora (fica invisível) */
+    stroke-dashoffset: 71488;
+
+    /* 3. Definimos a transição: duração de 4 segundos para um desenho suave */
+    transition: stroke-dashoffset 4s ease-in-out, fill 1s ease 3s;
+
+    /* 4. Começa transparente */
+    fill: transparent;
+    stroke: #000;
+    /* Cor da borda */
+    stroke-width: 30;
+    /* Ajuste a grossura se achar muito fino ou grosso */
+}
+
+/* Quando você passar o mouse sobre o SVG */
+svg:hover .svg-nuvem {
+    /* 5. Traz o traço de volta para a posição original (desenhando) */
+    stroke-dashoffset: 0;
+
+    /* 6. Preenche com cor após o desenho começar */
+    fill: #000000;
+}

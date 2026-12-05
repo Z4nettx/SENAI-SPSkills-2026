@@ -1,0 +1,121 @@
+{
+    "categorias": [
+        {
+            "id": 1,
+            "nome": "Eletrônicos",
+            "descricao": "Dispositivos e gadgets tecnológicos"
+        },
+        {
+            "id": 2,
+            "nome": "Vestuário",
+            "descricao": "Roupas e acessórios de moda"
+        },
+        {
+            "id": 3,
+            "nome": "Casa e Cozinha",
+            "descricao": "Utensílios e eletrodomésticos para o lar"
+        },
+        {
+            "id": 4,
+            "nome": "Esportes e Lazer",
+            "descricao": "Artigos esportivos e para atividades ao ar livre"
+        },
+        {
+            "id": 5,
+            "nome": "Livros",
+            "descricao": "Livros de ficção, não-ficção e educativos"
+        }
+    ],
+    "produtos": [
+        {
+            "id": 1,
+            "nome": "Smartphone XYZ",
+            "preco": 1200.0,
+            "categoria_id": 1
+        },
+        {
+            "id": 2,
+            "nome": "Fone de Ouvido Bluetooth",
+            "preco": 150.0,
+            "categoria_id": 1
+        },
+        {
+            "id": 3,
+            "nome": "Smartwatch Pro",
+            "preco": 450.0,
+            "categoria_id": 1
+        },
+        {
+            "id": 4,
+            "nome": "Camiseta Básica Algodão",
+            "preco": 49.9,
+            "categoria_id": 2
+        },
+        {
+            "id": 5,
+            "nome": "Calça Jeans Slim",
+            "preco": 129.9,
+            "categoria_id": 2
+        },
+        {
+            "id": 6,
+            "nome": "Jaqueta Corta-Vento",
+            "preco": 199.9,
+            "categoria_id": 2
+        },
+        {
+            "id": 7,
+            "nome": "Cafeteira Elétrica",
+            "preco": 220.0,
+            "categoria_id": 3
+        },
+        {
+            "id": 8,
+            "nome": "Liquidificador Turbo",
+            "preco": 149.9,
+            "categoria_id": 3
+        },
+        {
+            "id": 9,
+            "nome": "Conjunto de Panelas Antiaderentes",
+            "preco": 350.0,
+            "categoria_id": 3
+        },
+        {
+            "id": 10,
+            "nome": "Bola de Futebol Oficial",
+            "preco": 110.0,
+            "categoria_id": 4
+        },
+        {
+            "id": 11,
+            "nome": "Bicicleta Mountain Bike",
+            "preco": 1850.0,
+            "categoria_id": 4
+        },
+        {
+            "id": 12,
+            "nome": "Tapete para Yoga",
+            "preco": 79.9,
+            "categoria_id": 4
+        },
+        {
+            "id": 13,
+            "nome": "O Pequeno Príncipe",
+            "preco": 35.0,
+            "categoria_id": 5
+        },
+        {
+            "id": 14,
+            "nome": "Clean Code",
+            "preco": 89.9,
+            "categoria_id": 5
+        },
+        {
+            "id": 15,
+            "nome": "O Senhor dos Anéis (Trilogia)",
+            "preco": 120.0,
+            "categoria_id": 5
+        }
+    ]
+}

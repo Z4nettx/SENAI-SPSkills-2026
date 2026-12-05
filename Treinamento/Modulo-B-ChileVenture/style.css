@@ -1,0 +1,341 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+@font-face {
+    font-family: 'fonte';
+    src: url();
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+header {
+    display: flex;
+    width: 100%;
+    height: 15vh;
+    padding: 1.5rem;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    justify-content: space-around;
+}
+header img {
+    height: 15vh;
+}
+nav {
+    width: 30%;
+}
+ul {
+    list-style-type: none;
+    display: flex;
+    gap: 1rem;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+ul a {
+    text-decoration: none;
+    color: #fff;
+}
+header ul a:hover {
+    color: grey;
+}
+header button {
+    padding: 10px 20px;
+    border: none;
+    color: #fff;
+    background-color: #fd6565;
+}
+header button:hover {
+    background: lightskyblue;
+}
+main {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    gap: 10rem;
+}
+#sec1 {
+    width: 100%;
+    height: 100vh;
+    background: 
+    linear-gradient(to bottom, #0000006b, #0000006b)
+    ,url(./assets/images/header.jpg) center center / cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#sec1 div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #fff;
+    height: 30%;
+    justify-content: space-around;
+}
+#sec1 button {
+    width: 30%;
+    background-color: #fd6565;
+    border: none;
+    color: #fff;
+    padding: 10px 12px;
+    font-size: 1.2rem;
+}
+.form {
+    display: flex;
+    justify-content: space-around;
+    padding: 1rem;
+    position: absolute;
+    top: 90%;
+    align-self: center;
+    align-items: center;
+    box-shadow: 0px 0px 30px #000;
+    width: 70vw;
+    height: 20vh;
+    background-color: #fff;
+}
+.form div {
+    display: flex;
+    gap: .2rem;
+    flex-direction: column;
+}
+.form button {
+    width: auto;
+    height: 20px;
+}
+#sec2 {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+.com-after {
+    color: #fd6565;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+.title {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+}
+.title p {
+    align-self: flex-end;
+    width: 50%;
+}
+.grid-destinos {
+    margin-top: 50px;
+    display: flex;
+    gap: 2rem;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+}
+.grid-destinos .card {
+    display: flex;
+    flex-direction: column;
+    background-color: red;
+}
+.grid-destinos .card:nth-child(1) {
+    width: 300px;
+    height: 400px;
+}
+.grid-destinos .card:nth-child(2) {
+    width: 300px;
+    height: 400px;
+}
+.grid-destinos div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 400px;
+}
+.grid-destinos div .card:nth-child(1) {
+    width: 300px;
+    height: 47%;
+}
+.grid-destinos div .card:nth-child(2) {
+    width: 300px;
+    height: 47%;
+}
+#sec3 .title {
+    flex-direction: column;
+    align-items: center;
+
+    & p {
+        align-self: center;
+    }
+}
+#sec3 {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+#sec3 .grid-paquetes {
+    margin-top: 100px;
+    height: 80vh;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+
+}
+#sec3 .card {
+    width: 300px;
+    height: 400px;
+    display: flex;
+    position: relative;
+    background-color: red;
+}
+/* oi */
+#sec3 .price {
+    width: 130px;
+    height: 40px;
+    position: absolute;
+    right: 0;
+    top: 120px;
+    background-color: #fd6565;
+    color: #fff;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#sec4 {
+    display: flex;
+    flex-direction: column;
+    height: 50vh;
+    width: 100%;
+}
+#sec4 .title > .viagenspatividade {
+    color: #fd6565;
+    font-weight: bold;
+    align-self: center;
+}
+#sec4 .grid-aventura {
+    display: flex;
+    margin-top: 50px;
+    width: 90%;
+    height: 200px;
+    gap: 2rem;
+    align-self: center;
+}
+#sec4 .grid-aventura .card {
+    width: 500px;
+    height: 200px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #000;
+}
+#sec4 img {
+    height: auto;
+    width: 100%;
+    object-fit: cover;
+}
+#sec5 {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+}
+.grid-viagem {
+    width: 100%;
+    padding: 20px;
+    height: 90%;
+    display: flex;
+    justify-content: space-around;
+}
+.grid-viagem .card {
+    width: 300px;
+    height: 450px;
+    justify-content: center;
+    display: flex;
+    position: relative;
+    background-color: red;
+}
+.grid-viagem .oferta {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: #fd6565;
+    position: absolute;
+    right: -15px;
+    top: -15px;
+}
+.grid-viagem .info {
+    background-color: #fff;
+    width: 290px;
+    height: 200px;
+    position: absolute;
+    bottom: 1px;
+    left: 2%;
+    border: 1px solid #000;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+}
+.grid-viagem .info >p {
+    font-weight: bold;
+}
+.grid-viagem .info span > p > span {
+    display: flex;
+    color: #fd6565;
+}
+#sec6 {
+    display: flex;
+    height: 100vh;
+}
+aside {
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+}
+#sec6 .title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    align-items: start;
+    & p {
+        align-self: start;
+    }
+}
+aside img {
+    height: 300px;
+    width: 400px;
+
+}
+.last-grid {
+    width: 60%;
+    display: flex;
+    height: 90%;
+
+}
+.last-grid div:nth-child(2) {
+    width: 250px;
+    height: 300px;
+    background: url(./assets/images/viajero2.jpg) center center / cover no-repeat;
+}
+.last-grid div:nth-child(3) {
+    width: 250px;
+    height: 300px;
+    background: url(./assets/images/viajero3.jpg) center center / cover no-repeat;
+}
+.last-grid div:nth-child(4) {
+    width: 250px;
+    height: 300px;
+    background: url(./assets/images/viajero4.jpg) center center / cover no-repeat;
+}
+.row {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+
+}
+

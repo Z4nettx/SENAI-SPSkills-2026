@@ -31,6 +31,12 @@ Repositório com a trajetória na **SPSkills**, ocupação **#17 - Tecnologias W
 - SpeedTest-18-02
 - API-Cinema
 - Album-Figurinhas-v2
+- SpeedTest-Modulo-A
+- Loading
+- SVG-Nuvem
+- Lotofacil
+- Modulo-B-ChileVenture
+- Modulo-D-Loja-Vue
 
 ## Seletivas
 
